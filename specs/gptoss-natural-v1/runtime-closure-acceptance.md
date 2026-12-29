@@ -1,0 +1,11 @@
+# Runtime closure correction
+
+Decision: PASS_SOURCE_AND_INVENTED_CPU_TEST_PREPARATION_ONLY.
+
+Root accepts the exact seven additional public Python helpers already pinned and required by unchanged transport.REVIEWED_HELPERS. The former 25-source list covered the native graph's minimum inventory but omitted these actual runtime dependencies. The corrected list contains 32 source owners and eight templates. Root independently rehashed all 40 rows and compared the seven helper digests with the native literal map; every length and digest matched. Their original relative destinations, explicit remote permission and source/archive membership remain mandatory. No arbitrary source-copy route or native provider change is introduced.
+
+The generated launch artifact also needs the same bytecode boundary as preparation and SCORE. Its private no-argument _native_import_cache context manager uses the fixed natural-package/.launch-pycache path, verifies absence, disables bytecode writes and restores both Python settings in finally. The actual main route must place native imports and controller execution inside it. It yields no proof or approval. This is one private artifact utility, not another public phase or production owner. The fixture can test the real generated importer against a hostile timestamp-valid default cache without calling a provider or forging an execution context.
+
+Accepted hashes: requirements 5e7be92dc835d971cb913d22b4033e77aafc8a089032b3c339170e1ab5bcaa9c; architecture f1ae84222c091acd5968ff81d897559b1f9a84f5d852a1158289b981d4439501; tasks bf14491c6b26b2b7ebf25b39110384edd1c20f9068879164e80d3e5d59543c00; fixture-interface 6f716a2eb41b447990fe50ae2a938083b955520ae07899e1de56d7c5c08abb7b.
+
+The prior frozen candidate passed ten independent targeted cases, including a real positive preparation control and the nine permission regressions. Root's log is aa6261aaa50a17b921c73fa299be609f0cdd0e461a9b430896c6cfa4de099a6c. That result applies to its recorded caa18ad9/6723ef30 source and prior contract; it is not a final full-suite or launch approval. V2 source review remains REQUEST_CHANGES for these two runtime gaps. Corrected source, independent tests, stable-source final review and a full offline suite remain required. Actual private preparation, natural qualification and training are still pending.

@@ -1,0 +1,52 @@
+# Distilled Qwen3-1.7B-Base v2 vs v1 — 60 frozen held-out passages & blind 3-pillar audit
+
+Trained fresh `Qwen/Qwen3-1.7B-Base` rank-16 LoRA (`sft17b_v2` on **164** clean SFT targets, `dpo17b_v2` on **139** 3-way Evasion/Fidelity/Prose DPO pairs). **Ouroboros 1.7B was never touched in v1 or v2.** Every selected output of `dpo17b_v1`, `sft17b_v2`, and `dpo17b_v2` was audited with a non-truncating quantifier/entity-strict blind A/B judge (`Qwen3-4B`) + two-way DeBERTa-v3 NLI + deterministic `prose_hygiene`.
+
+## 1. Single-shot unattended greedy rewrite (zero detector reranking, out of 60 passages)
+
+| Model | Valid / NLI / Hygiene | Strict Meaning / Prose ≥orig / **Full Quality** | Med edit % | **Held-out Ouroboros** (Hum / mean%) | Smaug / RoBERTa Hum | **Joint Clean + Held-out Ouro Hum** | **Joint Clean + 3-of-3 Hum** |
+|---|---|---|---|---|---|---|---|
+| dpo17b_v1 | 53 / 53 / 45 | 48 / 35 / **29/60** | 47.9% | **13/60** (78.3%) | 29 / 19 | **3/60** | **2/60** |
+| sft17b_v2 | 56 / 54 / 48 | 52 / 38 / **31/60** | 45.1% | **13/60** (76.3%) | 25 / 20 | **7/60** | **1/60** |
+| dpo17b_v2 | 38 / 37 / 31 | 33 / 15 / **12/60** | 71.1% | **31/60** (47.2%) | 32 / 30 | **9/60** | **7/60** |
+
+## 2. Best-of-8 (NLI + hygiene gated, selected by Smaug+RoBERTa only; **Ouroboros 100% held-out**)
+
+| Model | Valid / NLI / Hygiene | Strict Meaning / Prose ≥orig / **Full Quality** | Med edit % | **Held-out Ouroboros** (Hum / mean%) | Smaug / RoBERTa Hum | **Joint Clean + Held-out Ouro Hum** | **Joint Clean + 3-of-3 Hum** |
+|---|---|---|---|---|---|---|---|
+| dpo17b_v1 | 59 / 59 / 56 | 52 / 39 / **33/60** | 54.8% | **25/60** (56.8%) | 45 / 38 | **12/60** | **6/60** |
+| sft17b_v2 | 56 / 56 / 52 | 51 / 38 / **35/60** | 49.5% | **21/60** (63.5%) | 45 / 38 | **15/60** | **13/60** |
+| dpo17b_v2 | 56 / 56 / 51 | 46 / 16 / **11/60** | 73.3% | **46/60** (21.8%) | 55 / 53 | **9/60** | **6/60** |
+
+## 3. Sample `dpo17b_v2` Joint-Clean 3-of-3 Human wins (passing ALL 3 Gadsby pillars)
+
+### greedy — f_red_9aa2da1f (reddit_writing_prompts, edit=57.3%, NLI_min=0.9977, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 0.4% (Human), RoBERTa 20.7% (Human), Desklib 3.3% (Human)
+- **Original:** Upstairs, Anna called out—a sound like a plea or a warning. In better moments, she knew him. In the worst, she mistook him for a stranger, or a shadow in her periphery. He obeyed the pattern of her confusion, moving through the rituals of medication, breakfast, the cautious washing of hair. Each time her eyes slid away from his—unmoored, mistrustful—he felt something inside him fracture. He tried tenderness, over and over, but loss shaped him into something else, something rigid and misshapen.
+- **dpo17b_v2 Rewrite:** Upstairs Anna called out, a sound like a plea or a warning. She knew him in better times. She would recognize him. In the worst times she would think he was a stranger or a shadow in the corner. He would follow the pattern of her confusion, going through the motions of taking his medication, breakfast, the careful washing of his hair. Each time her eyes would leave him, unsteady, mistrustful he would feel something break inside of him. He would try to be tender, over and over but loss had shaped him into something else, something rigid and deformed.
+
+### greedy — f_fin_23827d2f (fineweb_edu, edit=70.9%, NLI_min=0.9989, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 0.1% (Human), RoBERTa 16.4% (Human), Desklib 16.6% (Human)
+- **Original:** The recognition of animal emotions carries significant implications for animal welfare. If animals feel pleasure, they should be provided with opportunities for positive experiences, such as play, social bonding, and sensory enrichment, rather than merely the absence of suffering. Conversely, if they experience fear, anxiety, or pain, their environments and interactions with humans must be designed to minimize these negative states. For instance, understanding the intense fear response of prey animals informs the design of more humane slaughterhouses and handling practices. Recognizing the grief displayed by elephants, chimpanzees, and even some birds after the loss of a companion highlights the importance of social structures and the cruelty of forced isolation.
+- **dpo17b_v2 Rewrite:** Recognition of animal emotions has a lot to do with animal welfare. If animals feel pleasure then they should get pleasure, like play, socialization and sensory stimulation, not just the absence of pain. If they feel fear, anxiety or pain then their environments and their humans have to be designed to avoid those negative feelings. For example knowing how scared prey animals are, we design less cruel slaughterhouses and handling. We know that elephants, chimps and some birds show grief at the loss of a companion, which shows that social structures are important and that forcing animals to be alone is cruel.
+
+### greedy — f_fin_13cb6ef3 (fineweb_edu, edit=71.8%, NLI_min=0.9929, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 4.2% (Human), RoBERTa 3.0% (Human), Desklib 96.2% (AI)
+- **Original:** Furthermore, skepticism fuels informed decision-making. In an era of big data and even bigger claims, the ability to critically assess information is paramount. A healthy skeptic doesn't just accept a vendor's impressive sales pitch at face value; they investigate the underlying technology, verify testimonials, and compare offerings rigorously. They don't simply take internal reports as gospel; they question the methodology, the data sources, and potential biases. This deep dive into facts ensures that decisions are based on reality, not just persuasive rhetoric or wishful thinking.
+- **dpo17b_v2 Rewrite:** Skepticism is good for making informed decisions. In an age of big data and all the even bigger things, being able to evaluate information is really important. A healthy skeptic doesn't just take a vendor's sales pitch at face value. He or she looks at the technology behind it, verifies the testimonials and compares the products. He or she doesn't just take the internal reports for granted. He or she questions the method, the sources of the data and the biases. All that looking into facts makes sure that the decisions are based on facts and not just sales talk or wishful thinking.
+
+### greedy — f_goo_7b39c264 (google_reviews, edit=72.0%, NLI_min=0.9897, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 0.2% (Human), RoBERTa 2.7% (Human), Desklib 44.4% (Human)
+- **Original:** What used to be a simple, elegant dining experience has turned into something overly complicated and confusing. The old menu was perfectly organized by appetizers, mains, and desserts, but now everything is jumbled together in these weird "flavor journey" categories that make no sense. I spent ten minutes just trying to figure out where the pasta dishes were located. The food quality remains decent, but the dining experience has become unnecessarily frustrating. Sometimes change isn't always better, and this is a perfect example of fixing something that wasn't broken in the first place.
+- **dpo17b_v2 Rewrite:** Menu that used to be simple and nice is now too complicated. Appetizers, main courses and desserts are all mixed together in these flavor journey things that don't make sense. Appetizers section is the only one that is still organized. Menu is much worse than it was. Food is still good but the restaurant is too frustrating to eat in. Sometimes changes are not always better and this is a perfect example of fixing something that wasn't broken in the first place.
+
+### greedy — f_fin_cd7aa42f (fineweb_edu, edit=72.0%, NLI_min=0.9964, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 0.0% (Human), RoBERTa 20.4% (Human), Desklib 30.0% (Human)
+- **Original:** The concept of "energy" provision is more subtle but equally compelling. By enhancing natural light indoors, mica sheets could have extended the effective daylight hours within shelters, reducing the need for alternative light sources like primitive oil lamps or fires, thereby conserving valuable fuel like wood. More significantly, its insulating properties directly contribute to metabolic energy conservation. In colder climates, retaining body heat within a shelter meant that early humans expended less metabolic energy to stay warm, freeing up calories for other vital activities. Conversely, in hot environments, a well-insulated structure could have offered respite from the sun's intense rays, again aiding in thermoregulation and preventing dehydration.
+- **dpo17b_v2 Rewrite:** The "energy" of light is a bit more subtle but just as interesting. By bringing in more light inside, mica sheets could have extended the amount of natural light in the shelters. That would mean less need for primitive oil lamps or fires, which would save fuel like wood. Plus the insulating properties of mica would save metabolic energy. In colder climates, keeping body heat in the shelter would mean less metabolic energy was being used to stay warm. In warmer climates, a well insulated shelter would mean less exposure to the sun and being able to avoid getting dehydrated.
+
+### greedy — f_fin_a6e94cfa (fineweb_edu, edit=77.8%, NLI_min=0.994, blind_prose=tie)
+- **Scores:** Ouroboros 0.0% (Human), Smaug 0.1% (Human), RoBERTa 1.3% (Human), Desklib 42.1% (Human)
+- **Original:** Moreover, this shift reframes the global narrative. Instead of a world perpetually on the brink of conflict, we begin to see a world persistently striving for peace. This revised perspective can attract greater resources – financial, intellectual, and human – to peace-building initiatives. It encourages governments, corporations, and civil society to prioritize investment in diplomacy, sustainable development, education, and healthcare, all of which are critical components of lasting peace and security. Peace is not merely the absence of war; it is the presence of justice, equity, and opportunity for all.
+- **dpo17b_v2 Rewrite:** This is also going to change things. Instead of being a world that is always going to be on the edge of war, we are going to be a world that is going to be striving for peace. That is going to attract more resources. More money, more brain power, more people. To the efforts to build peace. Because peace is not the absence of war, peace is the presence of justice, equality and opportunity for everyone.
+

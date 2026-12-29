@@ -1,0 +1,2 @@
+# Optional quantization support; hardware and platform support must be checked.
+bitsandbytes==0.50.2

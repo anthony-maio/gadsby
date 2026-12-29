@@ -1,0 +1,294 @@
+{
+  "description": "The recommended preset. Each tell is matched against a line after fenced code, inline code, and front matter are stripped. Order matters: tells run top to bottom, and 'pre-entity' tells run before HTML entities are masked. The README's tell table documents each one with an example.",
+  "tells": [
+    {
+      "name": "em-dash",
+      "tier": "error",
+      "phase": "pre-entity",
+      "pattern": "&mdash;|&#0*8212;|&#[xX]0*2014;",
+      "message": "em dash as an HTML entity, write it out plainly"
+    },
+    {
+      "name": "section-sign",
+      "tier": "error",
+      "phase": "pre-entity",
+      "pattern": "&sect;|&#0*167;|&#[xX]0*[aA]7;",
+      "message": "section sign as an HTML entity, write 'section'"
+    },
+    {
+      "name": "middle-dot",
+      "tier": "error",
+      "phase": "pre-entity",
+      "pattern": "&middot;|&centerdot;|&CenterDot;|&bull;|&bullet;|&#0*183;|&#0*8226;|&#[xX]0*[bB]7;|&#[xX]0*2022;",
+      "message": "middle dot or bullet as an HTML entity, join the items with a comma or plain words, or separate with ◦"
+    },
+    {
+      "name": "curly-quote",
+      "tier": "error",
+      "phase": "pre-entity",
+      "pattern": "&ldquo;|&rdquo;|&lsquo;|&rsquo;|&#0*(?:821[67]|822[01]);|&#[xX]0*201[89cCdD];",
+      "message": "curly quote as an HTML entity, use a straight quote"
+    },
+    {
+      "name": "em-dash",
+      "tier": "error",
+      "pattern": "[\\u2014\\u2015]",
+      "message": "em dash in prose, use a colon, comma, parentheses, or two sentences"
+    },
+    {
+      "name": "section-sign",
+      "tier": "error",
+      "pattern": "\\u00A7",
+      "message": "section sign, write 'section'"
+    },
+    {
+      "name": "middle-dot",
+      "tier": "error",
+      "pattern": "[\\u00B7\\u2022\\u2219\\u22C5\\u2027\\u30FB]",
+      "message": "middle dot or bullet in prose, join the items with a comma or plain words, or separate with ◦"
+    },
+    {
+      "name": "curly-quote",
+      "tier": "error",
+      "pattern": "[\\u2018\\u2019\\u201C\\u201D]",
+      "message": "curly quote, use a straight quote"
+    },
+    {
+      "name": "bold-bullet-lead",
+      "tier": "warn",
+      "kind": "bold-bullet",
+      "pattern": "^(\\s*(?:[-*+]|\\d+\\.)\\s+)(\\*\\*|__)(.+?)\\2(.*)$",
+      "message": "bolded bullet lead, reserve bold for a rare callout not a per-item label"
+    },
+    {
+      "name": "id-label-lead",
+      "tier": "warn",
+      "kind": "id-label",
+      "pattern": "^(\\s*(?:[-*+]|\\d+[.)])\\s+)(\\*\\*|__)?([A-Z]{1,4}-?\\d{1,2}(?:\\.\\d{1,2})?)(.*)$",
+      "message": "id label on a list item, number the list plainly"
+    },
+    {
+      "name": "semicolon",
+      "tier": "warn",
+      "pattern": ";",
+      "message": "semicolon in prose, prefer a full stop"
+    },
+    {
+      "name": "not-just-x-but-y",
+      "tier": "warn",
+      "scope": "first",
+      "flags": "i",
+      "pattern": "\\bnot (?:just|only|merely)\\b[^.?!]{0,60}?\\b(?:but|it's)\\b",
+      "message": "\"not just X but Y\" padding, make the point once"
+    },
+    {
+      "name": "filler-verb",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["surfaces", "leverages?", "enables?", "powers", "facilitates?", "utili[sz]es?", "fosters?", "drives", "unlocks?", "delivers?", "streamlines?", "empowers?", "showcases?", "(?-i:delve)s?", "(?-i:Delve)s?(?=\\s+(?:into|deeper))", "elevates?", "embark(?:s|ed|ing)?", "unleash(?:es|ed|ing)?", "bolster(?:s|ed|ing)?", "orchestrat(?:es?|ed|ing)(?=\\s+(?:(?:an?|the|your|our|their|every|this)\\s+)?(?:(?:whole|entire|complete|end-to-end|seamless)\\s+)?(?:seamless|everything|symphony|harmony|experiences?|journeys?|transformation|success|synergy|magic|innovation|vision|narrative|collaboration|alignment)\\b)", "transcends?", "enhances?", "navigate the complexities"],
+      "message": "filler verb, use a plain verb or cut"
+    },
+    {
+      "name": "marketing-adjective",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["seamless", "robust", "powerful", "cutting-edge", "comprehensive", "vibrant", "elegant", "intuitive", "game-changing", "groundbreaking", "holistic", "multifaceted", "meticulous", "unparalleled", "invaluable", "paramount", "transformative", "impactful", "breathtaking", "stunning", "revolutionary", "state-of-the-art"],
+      "message": "marketing adjective, say what is true"
+    },
+    {
+      "name": "throat-clearing",
+      "tier": "warn",
+      "scope": "first",
+      "flags": "i",
+      "pattern": "^\\s*(?:[-*+]\\s+|>\\s*|#{1,6}\\s+)?(In today's|It's worth noting that|When it comes to|At its core|Furthermore|Moreover|Additionally|That being said|It's important to (?:note|remember|understand)|It bears mentioning|Importantly|Interestingly|Notably|Ultimately|In the realm of(?!\\s+(?:(?:the|a|an|this|that|each|its|their|your|our)\\s+(?:(?:client|delegated|compromised)\\s+)?(?:client|user|token|principal|server|host|kdc)s?|(?:client|user|token|principal|server|host|kdc)s)(?![\\w'-])(?!\\s+(?!(?:is|are|was|were|it|they|for|and|or|with|from|to|in|on|at|by|that|which|who|whose|will|can|may|must|should|has|have|had|does|issuing|identity)\\b)\\w))|In an era where|In a world where|Imagine a world where|Picture this|Have you ever wondered|Since the dawn of|As we navigate)\\b",
+      "message": "throat-clearing or transition opener, start with the point"
+    },
+    {
+      "name": "vague-intensifier",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["very", "really", "quite", "significantly"],
+      "message": "vague intensifier with no number behind it"
+    },
+    {
+      "name": "emoji",
+      "tier": "warn",
+      "pattern": "[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF\\u2705\\u2714\\u2611\\u2713\\u2B50\\u2728]",
+      "message": "emoji or decorative checkmark in body text"
+    },
+    {
+      "name": "chatbot-phrase",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:I hope this helps|hope th(?:is|at) helps|let me know if|feel free to|would you like me to|if you(?:'d)? (?:want|like), I can|want me to|is there anything else|don't hesitate to|happy to help|shall I)\\b|^\\s*(?:Of course|Certainly)[.!]",
+      "message": "chatbot phrase, delete it"
+    },
+    {
+      "name": "sycophancy",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["great question", "excellent point", "you're absolutely right", "you're right to", "that's a fair (?:concern|point)", "good catch", "I hear you"],
+      "message": "sycophantic tone, respond directly"
+    },
+    {
+      "name": "fancy-is",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["serves as", "stands as", "boasts", "functions as", "operates as", "holds the distinction"],
+      "message": "fancy way to say 'is', say 'is' or 'has'"
+    },
+    {
+      "name": "puffery",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["testament to", "evolving landscape", "setting the stage for", "deeply rooted", "indelible mark", "plays? (?:an? )?(?:crucial|pivotal|vital|key|significant) role", "key turning point", "focal point", "enduring legacy", "rich (?:cultural )?heritage", "nestled", "in the heart of", "valuable insights"],
+      "message": "puffery, state what happened"
+    },
+    {
+      "name": "vague-attribution",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["industry reports? suggests?", "some (?:critics|observers|analysts) argue", "many believe", "studies show", "research suggests", "it is widely believed", "observers have (?:cited|noted)", "some argue", "(?:experts|several (?:sources|publications)) (?:(?:have|has) (?:believed|said|suggested|agreed|claimed|reported|noted)|believed?|say|said|suggest(?:ed)?|agreed?|claim(?:ed)?|report(?:ed)?|noted?)", "according to several (?:sources|publications)"],
+      "message": "vague attribution, name the source or cut"
+    },
+    {
+      "name": "inflated-word",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["tapestry", "interplay", "garners?", "intricate", "crucial", "pivotal", "enduring", "realms?(?=\\s+of\\b)(?!\\s+of\\s+(?:(?:the|a|an|this|that|each|its|their|your|our)\\s+(?:(?:client|delegated|compromised)\\s+)?(?:client|user|token|principal|server|host|kdc)s?|(?:client|user|token|principal|server|host|kdc)s)(?![\\w'-])(?!\\s+(?!(?:is|are|was|were|it|they|for|and|or|with|from|to|in|on|at|by|that|which|who|whose|will|can|may|must|should|has|have|had|does|issuing|identity)\\b)\\w))", "myriad", "plethora", "interconnectedness", "nuanced", "commendable", "noteworthy", "ever-evolving", "ever-changing"],
+      "message": "inflated word, use a plain one"
+    },
+    {
+      "name": "trailing-participle",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": ",\\s*(?:ensuring|highlighting|reflecting|showcasing|fostering|underscoring|demonstrating|allowing|enabling|emphasizing|symbolizing|contributing to|cultivating|encompassing|enhancing|solidifying|cementing|paving the way)\\b",
+      "message": "trailing participle clause, say it straight or cut"
+    },
+    {
+      "name": "false-exclusivity",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:what |the (?:part|thing|bit) )?(?:nobody|no one|no-one|few people|most people|everyone)(?: is)? (?:talks? about|talking about|tells? you|mentions?|warns? you(?: about)?|discuss(?:es)?|notices?|reali[sz]es?|gets? (?:this |it )?wrong|miss(?:es)?|overlooks?|forgets?|skips?)\\b",
+      "message": "claim that others miss the point, make the point and cite who missed it"
+    },
+    {
+      "name": "hidden-truth",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\bthe (?:uncomfortable|inconvenient|unspoken|hidden|quiet|ugly|dirty(?: little)?|open|simple|hard|brutal) (?:truth|secret|reality|cost|costs)\\b",
+      "message": "promised hidden truth, state the fact plainly"
+    },
+    {
+      "name": "real-problem-reframe",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\bthe (?:real|actual|true|bigger|deeper) (?:problem|issue|question|bottleneck|story|work|risk|lesson)(?: here)? (?:isn'?t|is not|wasn'?t|was not)\\b|\\bthe question (?:isn'?t|is not)\\b[^.!?]{1,60}[.,;]\\s*it(?:'s| is)\\b|\\b[\\w-]+ (?:isn'?t|is not|wasn'?t) the (?:real |actual )?(?:problem|bottleneck|issue|point)[.,:]|\\b(?:it|this) (?:was|is) never (?:really )?about\\b",
+      "message": "reframe to a \"real\" problem, name the problem and show why"
+    },
+    {
+      "name": "false-suspense",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\bhere'?s (?:the (?:thing|kicker|catch|deal|twist|truth|reality|secret|rub|part)|where (?:it|things) gets? (?:interesting|tricky|weird|good)|what (?:most|nobody|no one|everyone|few|I (?:learned|found|mean|noticed)|you need to know|matters)|why (?:this|that|it) matters)\\b|\\bthe kicker\\b",
+      "message": "false suspense before a reveal, start with the point"
+    },
+    {
+      "name": "rhetorical-self-answer",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "(?:^|[.!?:]\\s+)(?:and |but )?the (?:result|outcome|catch|kicker|twist|problem|answer|fix|reason|truth|reality|best part|worst part|scary part|hard part|irony|takeaway|upshot|difference|cost|payoff|secret|trick|lesson|verdict|bottom line)\\?\\s+[A-Z\\d]",
+      "message": "question answered at once, state the answer as a sentence"
+    },
+    {
+      "name": "emphasis-crutch",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\blet that sink in\\b|\\bread that again\\b|\\bfull stop\\.|\\bmake no mistake\\b|\\bI'?ll say it again\\b|\\bthink about that for a (?:second|moment)\\b|\\byes, really\\b",
+      "message": "emphasis crutch, cut it and let the point stand"
+    },
+    {
+      "name": "staged-candor",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "(?:^|[.!?]\\s+)(?:and |but )?(?:honestly|frankly|look|real talk|truthfully)\\?|\\b(?:let'?s be honest|to be (?:honest|frank)|if I'?m (?:being )?honest|I'?ll be honest|in all honesty|(?:(?:the|my|an) )?honest (?:take|assessment)|(?:the|my) honest (?:answer|truth))\\b",
+      "message": "staged candor, drop the honesty marker and make the claim"
+    },
+    {
+      "name": "mic-drop",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:that'?s|this is|which is) (?:exactly )?the (?:whole |entire |real )?point\\b|\\b(?:that'?s|this is) the (?:beauty|power|magic) of\\b|\\b(?:this|that) is what [^.!?]{1,40} (?:actually |really )?looks like\\b|\\band that'?s (?:okay|fine|the point|the whole point)\\.|^\\s*(?:it|this|that) (?:matters|works|scales|compounds|shows)\\.\\s*$",
+      "message": "mic-drop line that grades the point, cut it or add a fact"
+    },
+    {
+      "name": "negation-pivot",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:it|this|that|they|these)(?:'s|'re| is| are| was| were)? ?(?:not|n't)\\b[^.!?]{1,60}[.,]\\s*(?:it|this|that|they)(?:'s|'re| is| are| was) (?:a|an|the|about|just|simply|really|actually|more|less|what|how|why)\\b|\\bnot because\\b[^.!?]{1,80}[.,]\\s+because\\b|\\byou don'?t need (?:more |another |a |an )?[^.!?]{1,40}[.,]\\s+you need\\b",
+      "message": "\"it's not X, it's Y\" pivot, say what it is"
+    },
+    {
+      "name": "importance-flag",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:this|that|which|it) (?:\\w+ )?matters because\\b|\\bwhy (?:this|that|it) matters\\b|\\b(?:this|that|the) (?:distinction|difference|nuance|detail|choice|framing) matters\\b|\\bmatters more than (?:ever|you think)\\b",
+      "message": "says it matters instead of showing why, give the consequence"
+    },
+    {
+      "name": "signposting",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["in conclusion", "in summary", "to sum up", "key takeaways?", "without further ado"],
+      "message": "essay signpost, cut the announcement and keep the point"
+    },
+    {
+      "name": "urgency-inflation",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["can(?:not|'?t) be (?:overstated|understated|emphasi[sz]ed enough)", "more (?:important|critical|relevant|urgent|essential|vital) than ever", "ha(?:s|ve) never been more", "at (?:a|an) (?:crossroads|inflection point|critical juncture|pivotal moment|turning point)", "the stakes (?:have never been|are|couldn'?t be) (?:higher|enormous|immense)"],
+      "message": "inflated stakes, give the reason it is urgent"
+    },
+    {
+      "name": "stacked-hedge",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["(?:could|may|might|can) (?:potentially|possibly|arguably|perhaps|conceivably)"],
+      "message": "stacked hedge, keep one hedge or none"
+    },
+    {
+      "name": "tradeoff-dodge",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["without (?:sacrificing|compromising)"],
+      "message": "claims the gain costs nothing, state the tradeoff or show there is none"
+    },
+    {
+      "name": "pithy-fragment",
+      "tier": "warn",
+      "pattern": "(?:^|(?<=[-*+.!?] )|(?<=[.!?]  ))(?!(?:Yes|No|Okay|Sure|Thanks|Optional)\\b)[A-Z][a-z]+, (?:not|never|yet|but) [a-z]+\\.",
+      "message": "verbless slogan fragment, write a full sentence that says what it does"
+    },
+    {
+      "name": "narrative-pivot",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "(?<!\\bif )(?<!\\bwhen )(?<!\\bwhether )(?<!\\bunless )\\b(?:something|everything) (?:shifted|changed|clicked)(?=[.!]|$)|\\b(?:this|that) changes? everything\\b|\\band then it (?:clicked|hit me)\\b|\\bthe penny dropped\\b",
+      "message": "staged story turn, name what changed and why"
+    },
+    {
+      "name": "negative-listing",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:no|not) [^.,;!?]{1,30}[.,] (?:no|not) [^.,;!?]{1,30}[.,] (?:just|only|but|a|an|the)\\b",
+      "message": "countdown of negations before the point, say what it is"
+    },
+    {
+      "name": "business-jargon",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["game[- ]?changers?", "paradigm shifts?", "mov(?:e|es|ed|ing) the needle", "secret sauce", "low-hanging fruit", "doubl(?:e|es|ed|ing) down", "lean(?:s|ed|ing)? into", "circl(?:e|es|ed|ing) back", "deep[- ]dives?", "best-in-class", "thought leader(?:ship)?", "win-win"],
+      "message": "business jargon, say the plain thing it stands for"
+    }
+  ]
+}
