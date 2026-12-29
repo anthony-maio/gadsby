@@ -1,0 +1,4 @@
+# Install with the runtime dependencies, or use pip install -e '.[dev]'.
+build==1.6.1
+pytest==9.2.0
+ruff==0.17.5

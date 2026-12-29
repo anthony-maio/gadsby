@@ -1,0 +1,43 @@
+# Experimental Colab profile; combined model memory has not been measured.
+# Actor, reference, critic, and BGE share CUDA. The actor-only LoRA probe does not
+# establish that this complete training setup fits the local RTX 4080.
+# Keep GRPO on Colab until the complete setup has been profiled locally.
+# Provide a trained SFT/DPO checkpoint with --checkpoint. No allocation is automatic.
+mode: train
+lane: baseline
+device: cuda
+seed: 17
+model:
+  id: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+critic_checkpoint: runs/baseline/critic-stage2
+fidelity_model:
+  id: BAAI/bge-large-en-v1.5
+  revision: d4aa6901d3a41ba39fb536a557fa166f842b0e09
+  max_length: 256
+  pooling: cls
+max_steps: 20
+learning_rate: 0.000005
+max_length: 512
+num_generations: 6
+max_new_tokens: 128
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 6
+bf16: true
+gradient_checkpointing: true
+peft:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  target_modules: all-linear
+reward_callback_origin: trained critic; pinned BGE CLS normalized aligned chunks; frozen actor NLL
+reward:
+  min_length_ratio: 0.6
+  max_length_ratio: 1.8
+  min_fidelity: 0.88
+  repetition_limit: 0.5
+  style_weight: 1.0
+  humanizer_weight: 0.25
+  nll_weight: 0.05
+  max_mean_nll: 5.0
+  failure_reward: -2.0

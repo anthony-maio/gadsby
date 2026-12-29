@@ -1,0 +1,23 @@
+# DATA fixture interface review
+
+Verdict: REQUEST_CHANGES. The DATA-only preparation boundary is sufficient for invented DRAFT/materialize/FINISH tests, but the final SCORE/handoff path map conflicts with unchanged native owners. Fix that map before claiming the full positive issuance/remote route is executable.
+
+Reviewed requirements.md `1342f33c345df6fcd4f42ead037bb710154a4d5ffadc0bad51b967a320169dea`, architecture.md `a33895ac236e882bf42fb108c658d78f9f06d8e92835aec1014a7db771ba11c3`, tasks.md `aa1ca5dd6ecee33baf024252c6f2d63dc485ace87c0c576ecf69f2ed8455cb79`, and final fixture-interface.md `b8973de63c924c2bbeec5f02f4e672886ac05cb4fec6cb05b605c10c197e5025`. The initial fixture-interface hash cde642... was superseded before this verdict.
+
+## Blocking path mismatch
+
+The new map puts G0, R and remote A1 below output/natural-package and assigns archive handoff members that prefix. Actual unchanged native authority.py::issue_remote_receipt sets local_binding.path to handoff/<stage>-local-launch.json; issue_remote_launch requires graph.root/<stage>-remote-A1.tar and handoff/<stage>-receipt.json. gates.py::_RemoteGraph enforces those exact two handoff bindings. controller.py::execute also selects root/natural-remote-A1.tar for remote natural RUN. c80 preserves these functions.
+
+Therefore a fixture following the documented map cannot complete the real native issuance/remote/controller route without changing a protected function or introducing duplicate/unjoined owners. Keep native-fixed paths at output/handoff/natural-local-launch.json, output/handoff/natural-receipt.json and output/natural-remote-A1.tar, with archive member names handoff/natural-local-launch.json and handoff/natural-receipt.json. Retain natural-package for current operational config/input/labels/reports/objects/operators and any helper-only paths that native owners do not fix. Update the map and its source-derivation expectations together; no native function change is needed.
+
+## Preparation/data boundary supported
+
+The closed DATA schema supplies invented roots, exact public sources/templates, parent bindings, signing public identities, real stat-only deny files, original-format contract metadata and five actual invented accounting records. It supplies no callable, returned native context or caller PASS. public_inputs authenticates public bytes and deny metadata; required unresolved production None anchors fail operationally before body/output access. Copied source substitution is limited to declared identity/path DATA rendering with native function/class ASTs unchanged, including the explicit accepted c80 authority substitution. This can drive positive preparation tests without replacing a validator or reader.
+
+All 33 public pin rows (23 required native, two auxiliary, eight template) were independently checked for actual raw hash and byte length; all matched. Native Graph's required source membership and actual generated authority source-seal bytes are distinguished from template pins. Later operator/helper hashes remain actual acceptance outputs, avoiding a guessed source self-hash cycle.
+
+The original metadata projection matches public original_readers.py::natural_rows: ordered labels.cases joins packet/mapping IDs and both text hashes, preserves original mapping splits, checks review-dependency cross-pins and excludes every unselected packet record. The stated 7/13 and 6/14 composition plus 40 distinct groups strengthens the original reader's broader balance check without changing scientific schemas. Native inventory/roles comparison owners and genuine fixture-bound reviews can represent invented exposure facts; no actual source facts are inferred from that testability.
+
+The explicit --request-sha256 convention, fixed request/helper/snapshot bindings and inherited owned SCORE FD remove the earlier invocation ambiguity. Native pread and subprocess pass_fds need no fake reader/context. The map correction above is still required. Exactly eight current SCORE journal records remain distinct from five-prior accounting. The main signs/rechecks an envelope; scientific score.py remains a later separate native call after completion/tokenizer/replay checks.
+
+This is a source-contract review, not operator implementation or positive test execution evidence. I inspected public native authority/gates/controller and synthetic/remote fixture source, plus the four documents and public source hashes. No private metadata, passage, label, report row, runtime/state, key, model, network, GPU or actual operation was accessed. Only this report was written. Root remains the separate acceptance judge.

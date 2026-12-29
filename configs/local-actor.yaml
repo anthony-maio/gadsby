@@ -1,0 +1,20 @@
+# Local working model in the nominal 2B class. Pass --checkpoint to continue.
+mode: train
+lane: baseline
+device: cuda
+seed: 17
+model:
+  id: Qwen/Qwen3-1.7B
+  revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+max_steps: 20
+learning_rate: 0.00001
+max_length: 512
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+bf16: true
+gradient_checkpointing: true
+peft:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  target_modules: all-linear

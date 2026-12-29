@@ -1,0 +1,25 @@
+# Starting profile only. Verify the allocated GPU before selecting batch sizes.
+mode: train
+lane: baseline
+device: cuda
+seed: 17
+model:
+  id: answerdotai/ModernBERT-large
+  revision: 45bb4654a4d5aaff24dd11d4781fa46d39bf8c13
+stage: stage2
+max_steps: 100
+learning_rate: 0.00002
+max_length: 512
+window_size: 512
+stride: 256
+repeat2: false
+pooling: mean
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+bf16: true
+gradient_checkpointing: true
+loss_weights:
+  token: 1.0
+  segment: 1.0
+  mixed: 1.0
+  humanizer: 1.0

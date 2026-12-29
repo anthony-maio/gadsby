@@ -1,0 +1,129 @@
+{
+  "description": "An additive layer of higher-false-positive tells, opted into alongside the base set as extends: [\"deslopper:recommended\", \"deslopper:aggressive\"]. Every tell is warn tier: the preset trades precision for reach, and the user triages. No tell here shares a (name, phase) with a recommended tell, so layering never replaces one in place. Words like vector, primitive, surface, harness, and scaffolding are excluded on purpose: a regex cannot tell the metaphor from the legitimate technical term.",
+  "tells": [
+    {
+      "name": "abstract-metaphor",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["substrate", "wedge", "locus", "vantage", "nexus", "bedrock", "modalit(?:y|ies)", "paradigms?", "gold-plating", "north star", "flywheel", "endgame", "ratchets?", "landscape", "underscores?"],
+      "message": "abstract metaphor, pick the concrete word"
+    },
+    {
+      "name": "cutoff-disclaimer",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["specific details are (?:limited|scarce)", "as of my last (?:update|training)", "as of my knowledge cutoff", "I don't have access to", "not widely (?:documented|available|disclosed)", "based on (?:the )?available information", "in the (?:provided|available) (?:sources|search results)", "does not by itself establish"],
+      "message": "cutoff disclaimer, find the fact or cut"
+    },
+    {
+      "name": "formulaic-challenge",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\bdespite (?:these |the |its |numerous )?challenges\\b|\\bcontinues? to thrive\\b",
+      "message": "formulaic challenge framing, give the specific fact"
+    },
+    {
+      "name": "generic-conclusion",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["the future (?:looks|is) bright", "only time will tell", "the possibilities are endless", "exciting times ahead", "at the end of the day", "it all comes down to", "in the end(?=,)"],
+      "message": "generic conclusion, state a plan or fact"
+    },
+    {
+      "name": "boldface-overuse",
+      "tier": "warn",
+      "pattern": "(?:\\*\\*[^*]+\\*\\*[^*]*){3,}",
+      "message": "three or more bold spans on one line, bold at most one thing"
+    },
+    {
+      "name": "strong-intensifier",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["genuinely", "truly(?![ -]random\\b)", "incredibly", "(?<!\\bpositioned )absolutely(?![ -](?:position(?:ed|ing|s)?|(?:or|and) fixed)\\b)", "(?<!\\bnest as )(?<!\\bnested as )deeply(?![ -](?:nest(?:ed|ing|s)?|flatten(?:ed|ing|s)?)\\b)", "remarkably", "fundamentally(?![ -]represented\\b)"],
+      "message": "strong intensifier, cut it or give the evidence"
+    },
+    {
+      "name": "unicode-arrow",
+      "tier": "warn",
+      "pattern": "\\u2192",
+      "message": "arrow in prose, write the step or the cause in words"
+    },
+    {
+      "name": "missing-piece",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["(?:the|a) missing (?:piece(?! (?:of (?:data|information|metadata|code|config(?:uration)?)|from)\\b)|link(?! (?:to|from)\\b)|ingredient|layer)", "the (?:gap|blind spot) (?:nobody|no one) (?:noticed|saw)", "the (?:gap|blind spot) (?:everyone|most people|we all) (?:missed|ignored|overlooked)"],
+      "message": "claim of a gap others missed, show the gap and what fills it"
+    },
+    {
+      "name": "contrarian-hook",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:most (?:people|teams|developers|engineers)|everyone)\\s+(?:thinks?|assumes?|believes?)\\b[^.!?]{0,80}[.!?]\\s+(?:they'?re|they are|that'?s|that is) wrong\\b|\\b(?:most (?:people|teams|developers|engineers)|everyone|we all)\\s+(?:gets?|got) (?:this|it) backwards?\\b",
+      "message": "contrarian hook against an unnamed crowd, state your claim and its evidence"
+    },
+    {
+      "name": "overreach",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["the only (?:way to|real solution|way forward)", "the single most", "arguably the most", "above all else", "there(?:'s| is) no denying"],
+      "message": "absolute claim with no support, back it with evidence or soften it"
+    },
+    {
+      "name": "invented-concept-label",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:the (?!(?:birthday|fermi|income|sales|poverty|digital|fiscal|hedonic|scope|feature|mission|exit|err|debug|return)\\b)(?-i:[a-zA-Z][a-z-]*) (?:paradox|trap|tax|creep|cliff|treadmill|divide)|(?!(?:the|a|an|i|we|you|they|to|can|could|may|might|will|would|should|must|do|does|did|scope|feature|mission)\\b)(?-i:[a-zA-Z][a-z-]*(?:[^\\Ws]|ss)) creep(?! (?:up|upwards?|back|in|into)\\b))\\b",
+      "message": "coined label used as an established term, describe the effect instead"
+    },
+    {
+      "name": "tutorial-signposting",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\blet'?s (?:(?:dive|delve) in(?:to)?|break (?:this|it) down|unpack|explore)\\b|\\bin this (?:article|post|guide|section|tutorial),? (?:we'?ll|we will|I'?ll|I will)\\b|\\bby the end of this (?:article|post|guide|tutorial)\\b|\\bto recap\\b",
+      "message": "tutorial signpost, start with the first step"
+    },
+    {
+      "name": "contrast-adverb",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:rather than|(?<!\\bdo )(?<!\\bdoes )(?<!\\bdid )(?<!\\bcan )(?<!\\bshould )(?<!\\bmust )(?<!\\bwill )(?<!\\bwould )(?<!\\bcould )not|isn'?t|is not) (?:merely|simply|solely)\\b|\\bless like an? [^.,;]{1,40} and more like\\b|\\bis genuinely\\b",
+      "message": "contrast with a softening adverb, say what it is"
+    },
+    {
+      "name": "negation-pivot-joined",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:it|this|that|they|these)(?:'s|'re| is| are| was| were)? ?(?:not|n't)\\b[^.!?:;]{1,60}[:;]\\s*(?:it|this|that|they|these)(?:'s|'re| is| are| was| were) (?:a|an|the|about|just|simply|really|actually|more|less|what|how|why)\\b|\\bnot because\\b[^.!?:;]{1,80}[:;]\\s+because\\b|\\byou don'?t need (?:more |another |a |an )?[^.!?:;]{1,40}[:;]\\s+you need\\b",
+      "message": "\"it's not X; it's Y\" pivot joined by a colon or semicolon, say what it is"
+    },
+    {
+      "name": "strawman-tail",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": ", not (?:the other way(?: around| round)?|the (?:reverse|inverse|opposite)(?!\\s+[a-z])|vice versa)\\b|, not (?:one|once) (?:per|for each|for every)\\b",
+      "message": "negated tail nobody claimed, cut it and keep the claim"
+    },
+    {
+      "name": "restatement-marker",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["in other words", "to put it (?:simply|another way|differently)", "what (?:this|that) means is(?=\\s+that\\b|\\s*[,:]|\\s*$)", "(?:put simply|put differently|said differently)", "simply put(?=\\s*(?:[,:;.]|$))"],
+      "message": "restatement marker, say it once and plainly"
+    },
+    {
+      "name": "numbered-lead-in",
+      "tier": "warn",
+      "flags": "i",
+      "pattern": "\\b(?:two|three|four|five|six|seven|eight|nine|ten) (?:key|main|core|critical|essential|fundamental|major|primary) [a-z]+(?: [a-z]+)?:|\\bhere are (?:the )?(?:two|three|four|five|six|seven|eight|nine|ten)(?: [a-z]+){0,2}(?=\\s*(?::|$))|\\bthere are (?:two|three|four|five|six|seven|eight|nine|ten) (?:key|main|core|critical|essential|fundamental|major|primary)(?: [a-z]+)?(?=\\s*(?::|$))",
+      "message": "count announced before a list, start the list"
+    },
+    {
+      "name": "claude-figurative",
+      "tier": "warn",
+      "flags": "i",
+      "words": ["load[- ]bearing", "earn(?:s|ed)? (?:its|their) (?:place|keep)", "the change lands", "the shape of the problem"],
+      "message": "figurative word, use the literal one"
+    }
+  ]
+}

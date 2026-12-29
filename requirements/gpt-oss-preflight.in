@@ -1,0 +1,7 @@
+# Candidate Linux/Python3.12 native MXFP4 runtime. Resolve all transitive pins.
+torch==2.9.1+cu128
+triton==3.5.1
+transformers==5.23.0
+accelerate==1.15.0
+huggingface-hub==2.4.0
+kernels==0.18.3
