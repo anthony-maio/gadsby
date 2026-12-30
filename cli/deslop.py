@@ -447,14 +447,19 @@ def _is_indented_code_block(block: str) -> bool:
     return all(ln.startswith(("    ", "\t")) for ln in lines)
 
 
+def _is_blockquote_block(block: str) -> bool:
+    lines = [ln.lstrip() for ln in block.splitlines() if ln.strip()]
+    return bool(lines) and all(ln.startswith(">") for ln in lines)
+
+
 def mask_markdown_full(md: str) -> tuple[str, dict[str, str], dict[str, str]]:
-    """Losslessly masks nested fenced code blocks, tables/images/HTML/ref-defs, and all inline/bare URLs."""
+    """Losslessly masks nested fenced code blocks, tables/images/HTML/ref-defs/blockquotes, and all inline/bare URLs."""
     t, block_map = mask_fenced_code_blocks(md)
     url_to_tok: dict[str, str] = {}
     tok_to_url: dict[str, str] = {}
 
     # Mask standalone image blocks, Markdown tables, raw HTML embed blocks, reference-link definition blocks,
-    # and pure 4-space indented code blocks
+    # pure 4-space indented code blocks, and Markdown blockquotes (`> ...`) so quoted specimens survive verbatim
     out_paras = []
     for para in re.split(r"(\n{2,})", t):
         if not para or para.startswith("\n"):
@@ -467,6 +472,7 @@ def mask_markdown_full(md: str) -> tuple[str, dict[str, str], dict[str, str]]:
             or HTML_EMBED_BLOCK_RE.match(stripped)
             or _is_ref_def_block(para)
             or _is_indented_code_block(para)
+            or _is_blockquote_block(para)
         ):
             atok = f"[[ASSET_BLOCK_{len(block_map) + 1}]]"
             block_map[atok] = para
@@ -620,10 +626,11 @@ def classify_section_route(masked_md: str, requested_mode: str = "auto") -> dict
         is_clean = tells == 0 and ings == 0 and ascii_dashes == 0
     else:
         is_clean = tells == 0 and ings == 0 and not tmpl and not bbul and ascii_dashes == 0
-    if is_clean:
+    if requested_mode == "aggressive":
+        # Honor explicit --mode aggressive on dirty sections or clean sections with >=20 prose words
+        route = "structural_aggressive" if (not is_clean or diag["n_prose_words"] >= 20) else "passthrough"
+    elif is_clean:
         route = "passthrough"
-    elif requested_mode == "aggressive":
-        route = "structural_aggressive"
     elif requested_mode == "surgical":
         route = "surgical_paragraph"
     elif tmpl or bbul or errs >= 2 or rate >= 18.0:

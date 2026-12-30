@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gadsby"
-version = "1.1.0"
+version = "1.1.1"
 description = "Local Markdown AI-slop linter and Apache-2.0 Gemma 4 E4B neuro-symbolic prose editor."
 readme = "README.md"
 authors = [{ name = "Anthony Maio", email = "anthony@making-minds.ai" }]

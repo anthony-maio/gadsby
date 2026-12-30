@@ -402,4 +402,37 @@ def test_lint_fail_on_slop_and_recursive_flag(tmp_path: Path, capsys):
     assert rc_rec == 1
 
 
+def test_blockquote_shield_preserves_quoted_specimens_verbatim():
+    quote = (
+        "> **Before:**\n"
+        "> - **Random sampling:** Evaluate traces — ensuring seamless quality.\n"
+        "> - **Stratified sampling:** Divide traces proportionally, unlocking value."
+    )
+    doc = (
+        "## Case A\n\n"
+        "Here is the quoted before-and-after specimen from the audit.\n\n"
+        f"{quote}\n\n"
+        "And here is the clean closing observation.\n"
+    )
+    masked, umap, bmap = mask_markdown_full(doc)
+    assert "[[ASSET_BLOCK_" in masked
+    assert "ensuring seamless quality" not in masked
+    assert unmask_markdown_full(masked, umap, bmap) == doc
+    # In auto mode, tells inside a shielded blockquote must not trigger rewriting of clean surrounding prose
+    assert classify_section_route(masked, requested_mode="auto")["route"] == "passthrough"
+
+
+def test_aggressive_mode_honors_zero_tell_prose():
+    clean_prose = (
+        "## Introduction\n\n"
+        "Over the past year I published eighty-two articles on this publication. "
+        "Some were written at two in the morning after reading traces. "
+        "Others started as rough notes expanded under deadline pressure."
+    )
+    assert classify_section_route(clean_prose, requested_mode="auto")["route"] == "passthrough"
+    assert classify_section_route(clean_prose, requested_mode="surgical")["route"] == "passthrough"
+    assert classify_section_route(clean_prose, requested_mode="aggressive")["route"] == "structural_aggressive"
+
+
+
 
